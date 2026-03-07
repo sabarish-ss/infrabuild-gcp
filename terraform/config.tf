@@ -1,3 +1,4 @@
+# terraform\config.tf
 # Read master config from repo root. Single source of truth for Terraform and ML.
 # Config has active_env + environments.{dev,qa,prod}. Override active env via -var="active_env=qa".
 

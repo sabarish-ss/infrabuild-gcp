@@ -1,3 +1,5 @@
+# .github\workflows\cicd.yml
+
 name: ML Pipeline & Deploy (CI/CD)
 
 # Runs on dev, qa, prod. ACTIVE_ENV is set from branch name so config.yaml picks the right env block.

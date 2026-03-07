@@ -1,3 +1,5 @@
+# "terraform\config-generator\main.tf"
+
 # Optional: export env-style vars from master config (no GCP, no state).
 # Use when infra already exists and you only need ml_app_env.txt.
 # Run from here: terraform init && terraform apply -auto-approve

@@ -1,3 +1,5 @@
+"config.yaml"
+
 # =============================================================================
 # MASTER CONFIG — single source of truth for Terraform, ML, and CI/CD.
 # All three environments are defined here. Only change `active_env` to switch.

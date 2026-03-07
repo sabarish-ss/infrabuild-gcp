@@ -1,3 +1,4 @@
+# ML-code\inference.py
 """
 FastAPI app: load model from path (env MODEL_PATH or GCS), serve /predict.
 """

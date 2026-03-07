@@ -1,0 +1,368 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1650" height="1080" viewBox="0 0 1650 1080" font-family="Arial, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#444"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-orange" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#7c3aed"/>
+    </marker>
+    <filter id="sh">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- PAGE BACKGROUND -->
+  <rect width="1650" height="1080" fill="#f1f5f9"/>
+
+  <!-- TITLE BAR -->
+  <rect x="0" y="0" width="1650" height="50" fill="#0f172a"/>
+  <text x="825" y="32" fill="#f8fafc" font-size="17" font-weight="bold" text-anchor="middle" letter-spacing="1">ML PLATFORM — REPOSITORY ARCHITECTURE</text>
+
+  <!-- ================================================================ -->
+  <!-- CENTRAL CONFIG.YAML BOX -->
+  <!-- ================================================================ -->
+  <rect x="580" y="68" width="490" height="118" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" filter="url(#sh)"/>
+  <rect x="580" y="68" width="490" height="28" rx="8" fill="#d97706"/>
+  <rect x="580" y="88" width="490" height="8" fill="#d97706"/>
+  <text x="825" y="86" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">config.yaml — SINGLE SOURCE OF TRUTH</text>
+  <text x="825" y="112" fill="#78350f" font-size="11" font-weight="bold" text-anchor="middle">active_env: dev | qa | prod</text>
+  <text x="825" y="129" fill="#92400e" font-size="10" text-anchor="middle">environments.dev / .qa / .prod — 5 sections per env</text>
+  <text x="825" y="145" fill="#92400e" font-size="10" text-anchor="middle">project_id · region · schema · GCS paths · Cloud Run sizing · IAM roles · CI/CD flags</text>
+  <text x="825" y="160" fill="#b45309" font-size="10" font-style="italic" text-anchor="middle">Terraform reads this · ML reads this · CI/CD reads this</text>
+  <text x="825" y="176" fill="#b45309" font-size="10" font-style="italic" text-anchor="middle">Override: ACTIVE_ENV env var (CI) or -var active_env=qa (Terraform)</text>
+
+  <!-- ================================================================ -->
+  <!-- LEFT SECTION: TERRAFORM -->
+  <!-- ================================================================ -->
+  <rect x="28" y="68" width="520" height="390" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" stroke-dasharray="7,3" filter="url(#sh)"/>
+  <text x="288" y="92" fill="#5b21b6" font-size="13" font-weight="bold" text-anchor="middle">STAGE 1 — TERRAFORM (Manual Run)</text>
+
+  <!-- config.tf box -->
+  <rect x="44" y="102" width="218" height="76" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="153" y="120" fill="#4c1d95" font-size="11" font-weight="bold" text-anchor="middle">config.tf</text>
+  <text x="153" y="136" fill="#5b21b6" font-size="10" text-anchor="middle">yamldecode(config.yaml)</text>
+  <text x="153" y="151" fill="#5b21b6" font-size="10" text-anchor="middle">active_env → environments[env]</text>
+  <text x="153" y="166" fill="#6d28d9" font-size="10" text-anchor="middle">constructs local.config.*</text>
+
+  <!-- main.tf box -->
+  <rect x="280" y="102" width="250" height="76" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="405" y="120" fill="#4c1d95" font-size="11" font-weight="bold" text-anchor="middle">main.tf — Flat Inline Resources</text>
+  <text x="405" y="136" fill="#5b21b6" font-size="10" text-anchor="middle">google_artifact_registry_repository</text>
+  <text x="405" y="151" fill="#5b21b6" font-size="10" text-anchor="middle">google_bigquery_dataset / table</text>
+  <text x="405" y="166" fill="#5b21b6" font-size="10" text-anchor="middle">google_storage_bucket x2 · google_service_account x2</text>
+
+  <!-- GCP Resources provisioned group -->
+  <rect x="44" y="196" width="488" height="118" rx="7" fill="#fff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="288" y="214" fill="#4c1d95" font-size="11" font-weight="bold" text-anchor="middle">GCP Resources Provisioned</text>
+
+  <rect x="54" y="220" width="108" height="82" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+  <text x="108" y="238" fill="#78350f" font-size="10" font-weight="bold" text-anchor="middle">Artifact Registry</text>
+  <text x="108" y="253" fill="#92400e" font-size="9" text-anchor="middle">Docker image repo</text>
+  <text x="108" y="266" fill="#92400e" font-size="9" text-anchor="middle">per env prefix</text>
+  <text x="108" y="279" fill="#92400e" font-size="9" text-anchor="middle">retention policy</text>
+  <text x="108" y="292" fill="#92400e" font-size="9" text-anchor="middle">from config.yaml</text>
+
+  <rect x="172" y="220" width="108" height="82" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+  <text x="226" y="238" fill="#14532d" font-size="10" font-weight="bold" text-anchor="middle">GCS Buckets</text>
+  <text x="226" y="253" fill="#166534" font-size="9" text-anchor="middle">artifacts bucket</text>
+  <text x="226" y="266" fill="#166534" font-size="9" text-anchor="middle">data bucket</text>
+  <text x="226" y="279" fill="#166534" font-size="9" text-anchor="middle">lifecycle rules</text>
+  <text x="226" y="292" fill="#166534" font-size="9" text-anchor="middle">force_destroy flag</text>
+
+  <rect x="290" y="220" width="108" height="82" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1"/>
+  <text x="344" y="238" fill="#1e3a8a" font-size="10" font-weight="bold" text-anchor="middle">BigQuery</text>
+  <text x="344" y="253" fill="#1e40af" font-size="9" text-anchor="middle">dataset + table</text>
+  <text x="344" y="266" fill="#1e40af" font-size="9" text-anchor="middle">schema from config</text>
+  <text x="344" y="279" fill="#1e40af" font-size="9" text-anchor="middle">delete_on_destroy</text>
+  <text x="344" y="292" fill="#1e40af" font-size="9" text-anchor="middle">env-namespaced</text>
+
+  <rect x="408" y="220" width="115" height="82" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+  <text x="465" y="238" fill="#7f1d1d" font-size="10" font-weight="bold" text-anchor="middle">Service Accounts</text>
+  <text x="465" y="253" fill="#991b1b" font-size="9" text-anchor="middle">cicd-sa</text>
+  <text x="465" y="266" fill="#991b1b" font-size="9" text-anchor="middle">runtime-sa</text>
+  <text x="465" y="279" fill="#991b1b" font-size="9" text-anchor="middle">IAM roles</text>
+  <text x="465" y="292" fill="#991b1b" font-size="9" text-anchor="middle">from config.yaml</text>
+
+  <!-- terraform output box -->
+  <rect x="44" y="328" width="488" height="52" rx="7" fill="#fef9c3" stroke="#ca8a04" stroke-width="2" filter="url(#sh)"/>
+  <text x="288" y="349" fill="#713f12" font-size="11" font-weight="bold" text-anchor="middle">terraform output -json  →  terraform-output.json</text>
+  <text x="288" y="366" fill="#854d0e" font-size="10" text-anchor="middle">project_id · region · table_id · artifact_repo_url · artifacts_bucket · data_bucket · cicd_sa · runtime_sa</text>
+
+  <!-- apply command -->
+  <rect x="44" y="394" width="488" height="52" rx="7" fill="#1e1b4b" stroke="#5b21b6" stroke-width="1.5"/>
+  <text x="288" y="415" fill="#c4b5fd" font-size="11" font-weight="bold" text-anchor="middle" font-family="'Courier New', monospace">terraform apply -var="active_env=dev|qa|prod"</text>
+  <text x="288" y="433" fill="#a78bfa" font-size="10" text-anchor="middle" font-family="'Courier New', monospace">init -reconfigure  →  plan  →  apply  →  output -json</text>
+
+  <!-- ================================================================ -->
+  <!-- RIGHT SECTION: ENVIRONMENTS -->
+  <!-- ================================================================ -->
+  <rect x="1110" y="68" width="512" height="390" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" stroke-dasharray="7,3" filter="url(#sh)"/>
+  <text x="1366" y="92" fill="#14532d" font-size="13" font-weight="bold" text-anchor="middle">ENVIRONMENT BLOCKS (in config.yaml)</text>
+
+  <!-- DEV -->
+  <rect x="1122" y="102" width="152" height="178" rx="7" fill="#ecfdf5" stroke="#16a34a" stroke-width="2" filter="url(#sh)"/>
+  <rect x="1122" y="102" width="152" height="26" rx="7" fill="#16a34a"/>
+  <rect x="1122" y="118" width="152" height="10" fill="#16a34a"/>
+  <text x="1198" y="119" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">DEV</text>
+  <text x="1198" y="142" fill="#065f46" font-size="10" font-weight="bold" text-anchor="middle">sabs-dev5-100</text>
+  <text x="1198" y="156" fill="#065f46" font-size="10" text-anchor="middle">asia-south1</text>
+  <text x="1198" y="170" fill="#047857" font-size="9" text-anchor="middle">retention 7d / 3d</text>
+  <text x="1198" y="183" fill="#047857" font-size="9" text-anchor="middle">force_destroy: true</text>
+  <text x="1198" y="196" fill="#047857" font-size="9" text-anchor="middle">CR: 0-2 inst · 512Mi</text>
+  <text x="1198" y="209" fill="#047857" font-size="9" text-anchor="middle">cicd: storage.admin</text>
+  <text x="1198" y="222" fill="#047857" font-size="9" text-anchor="middle">runtime: objectViewer</text>
+  <text x="1198" y="238" fill="#059669" font-size="9" font-weight="bold" text-anchor="middle">push_to_next: qa</text>
+  <text x="1198" y="272" fill="#047857" font-size="9" font-style="italic" text-anchor="middle">throwaway · fast iter</text>
+
+  <!-- QA -->
+  <rect x="1290" y="102" width="152" height="178" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="2" filter="url(#sh)"/>
+  <rect x="1290" y="102" width="152" height="26" rx="7" fill="#d97706"/>
+  <rect x="1290" y="118" width="152" height="10" fill="#d97706"/>
+  <text x="1366" y="119" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">QA</text>
+  <text x="1366" y="142" fill="#78350f" font-size="10" font-weight="bold" text-anchor="middle">sabs-qa5-100</text>
+  <text x="1366" y="156" fill="#78350f" font-size="10" text-anchor="middle">asia-south1</text>
+  <text x="1366" y="170" fill="#92400e" font-size="9" text-anchor="middle">retention 14d / 7d</text>
+  <text x="1366" y="183" fill="#92400e" font-size="9" text-anchor="middle">force_destroy: false</text>
+  <text x="1366" y="196" fill="#92400e" font-size="9" text-anchor="middle">CR: 0-5 inst · 1Gi</text>
+  <text x="1366" y="209" fill="#92400e" font-size="9" text-anchor="middle">cicd: storage.admin</text>
+  <text x="1366" y="222" fill="#92400e" font-size="9" text-anchor="middle">runtime: objectViewer</text>
+  <text x="1366" y="238" fill="#b45309" font-size="9" font-weight="bold" text-anchor="middle">push_to_next: prod</text>
+  <text x="1366" y="272" fill="#92400e" font-size="9" font-style="italic" text-anchor="middle">semi-stable · testers</text>
+
+  <!-- PROD -->
+  <rect x="1458" y="102" width="152" height="178" rx="7" fill="#fff1f2" stroke="#dc2626" stroke-width="2" filter="url(#sh)"/>
+  <rect x="1458" y="102" width="152" height="26" rx="7" fill="#dc2626"/>
+  <rect x="1458" y="118" width="152" height="10" fill="#dc2626"/>
+  <text x="1534" y="119" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">PROD</text>
+  <text x="1534" y="142" fill="#7f1d1d" font-size="10" font-weight="bold" text-anchor="middle">sabs-prod5-100</text>
+  <text x="1534" y="156" fill="#7f1d1d" font-size="10" text-anchor="middle">asia-south1</text>
+  <text x="1534" y="170" fill="#991b1b" font-size="9" text-anchor="middle">retention 90d / 30d</text>
+  <text x="1534" y="183" fill="#991b1b" font-size="9" text-anchor="middle">force_destroy: false</text>
+  <text x="1534" y="196" fill="#991b1b" font-size="9" text-anchor="middle">CR: 1-20 inst · 1Gi</text>
+  <text x="1534" y="209" fill="#991b1b" font-size="9" text-anchor="middle">cicd: objectAdmin</text>
+  <text x="1534" y="222" fill="#991b1b" font-size="9" text-anchor="middle">runtime: objectViewer</text>
+  <text x="1534" y="238" fill="#b91c1c" font-size="9" font-weight="bold" text-anchor="middle">push_to_next: false</text>
+  <text x="1534" y="272" fill="#991b1b" font-size="9" font-style="italic" text-anchor="middle">live traffic · safe</text>
+
+  <!-- Promotion arrows between envs -->
+  <line x1="1274" y1="191" x2="1288" y2="191" stroke="#16a34a" stroke-width="2" marker-end="url(#arr-green)"/>
+  <text x="1281" y="186" fill="#047857" font-size="8" text-anchor="middle">auto</text>
+  <line x1="1442" y1="191" x2="1456" y2="191" stroke="#d97706" stroke-width="2" marker-end="url(#arr-orange)"/>
+  <text x="1449" y="186" fill="#b45309" font-size="8" text-anchor="middle">auto</text>
+
+  <!-- config_loader.py -->
+  <rect x="1122" y="298" width="488" height="66" rx="7" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="1366" y="318" fill="#064e3b" font-size="11" font-weight="bold" text-anchor="middle">config_loader.py</text>
+  <text x="1366" y="334" fill="#047857" font-size="10" text-anchor="middle">ACTIVE_ENV (CI env var)  →  active_env (file)  →  "dev" fallback</text>
+  <text x="1366" y="349" fill="#047857" font-size="10" text-anchor="middle">Computes: data_bucket · artifacts_bucket · artifact_repo_url · feature_columns</text>
+  <text x="1366" y="363" fill="#059669" font-size="9" text-anchor="middle">Naming: prefix-environment-type-project_id  (matches Terraform output exactly)</text>
+
+  <!-- terraform-output.json (right side) -->
+  <rect x="1122" y="382" width="488" height="66" rx="7" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="1366" y="402" fill="#713f12" font-size="11" font-weight="bold" text-anchor="middle">terraform-output.json  (committed per branch)</text>
+  <text x="1366" y="418" fill="#854d0e" font-size="10" text-anchor="middle">artifact_repo_url: asia-south1-docker.pkg.dev/sabs-dev5-100/mlapp-dev-repo</text>
+  <text x="1366" y="433" fill="#854d0e" font-size="10" text-anchor="middle">artifacts_bucket · data_bucket · cicd_sa · runtime_sa · table_id</text>
+  <text x="1366" y="446" fill="#854d0e" font-size="9" text-anchor="middle">Consumed by CI/CD jobs · Only GCP_SA_KEY remains a GitHub secret</text>
+
+  <!-- ================================================================ -->
+  <!-- BOTTOM SECTION: CI/CD PIPELINE -->
+  <!-- ================================================================ -->
+  <rect x="28" y="476" width="1594" height="470" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" stroke-dasharray="7,3" filter="url(#sh)"/>
+  <text x="825" y="500" fill="#0c4a6e" font-size="13" font-weight="bold" text-anchor="middle">STAGE 2 — CI/CD PIPELINE  (GitHub Actions · Auto-triggered on git push to dev | qa | prod)</text>
+
+  <!-- Git push trigger -->
+  <rect x="44" y="512" width="168" height="66" rx="7" fill="#1e293b" stroke="#475569" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="128" y="533" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">git push origin</text>
+  <text x="128" y="549" fill="#94a3b8" font-size="11" text-anchor="middle">dev | qa | prod</text>
+  <text x="128" y="565" fill="#64748b" font-size="9" text-anchor="middle">branch name = ACTIVE_ENV</text>
+  <text x="128" y="575" fill="#64748b" font-size="9" text-anchor="middle">triggers GitHub Actions</text>
+
+  <line x1="212" y1="545" x2="236" y2="545" stroke="#0284c7" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <!-- JOB 1: Test -->
+  <rect x="238" y="512" width="198" height="66" rx="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" filter="url(#sh)"/>
+  <rect x="238" y="512" width="198" height="22" rx="7" fill="#0284c7"/>
+  <rect x="238" y="524" width="198" height="10" fill="#0284c7"/>
+  <text x="337" y="526" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">JOB 1 — Test</text>
+  <text x="337" y="548" fill="#0c4a6e" font-size="10" text-anchor="middle">pip install requirements.txt</text>
+  <text x="337" y="562" fill="#075985" font-size="9" text-anchor="middle">pytest tests/</text>
+  <text x="337" y="574" fill="#075985" font-size="9" text-anchor="middle">Must pass to unblock JOB 2</text>
+
+  <line x1="436" y1="545" x2="460" y2="545" stroke="#0284c7" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <!-- JOB 2: Pipeline -->
+  <rect x="462" y="512" width="230" height="66" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="2" filter="url(#sh)"/>
+  <rect x="462" y="512" width="230" height="22" rx="7" fill="#16a34a"/>
+  <rect x="462" y="524" width="230" height="10" fill="#16a34a"/>
+  <text x="577" y="526" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">JOB 2 — ML Pipeline</text>
+  <text x="577" y="548" fill="#064e3b" font-size="10" text-anchor="middle">Load terraform-output.json → GITHUB_ENV</text>
+  <text x="577" y="562" fill="#065f46" font-size="9" text-anchor="middle">ACTIVE_ENV · GCP_PROJECT · DATA_BUCKET · TABLE_ID</text>
+  <text x="577" y="574" fill="#065f46" font-size="9" text-anchor="middle">python ML-code/run_pipeline.py</text>
+
+  <line x1="692" y1="545" x2="716" y2="545" stroke="#0284c7" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <!-- JOB 3: Deploy -->
+  <rect x="718" y="512" width="236" height="66" rx="7" fill="#fff7ed" stroke="#ea580c" stroke-width="2" filter="url(#sh)"/>
+  <rect x="718" y="512" width="236" height="22" rx="7" fill="#ea580c"/>
+  <rect x="718" y="524" width="236" height="10" fill="#ea580c"/>
+  <text x="836" y="526" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">JOB 3 — Deploy to Cloud Run</text>
+  <text x="836" y="548" fill="#431407" font-size="10" text-anchor="middle">docker build · push to Artifact Registry</text>
+  <text x="836" y="562" fill="#7c2d12" font-size="9" text-anchor="middle">gcloud run deploy app --image commit-SHA</text>
+  <text x="836" y="574" fill="#7c2d12" font-size="9" text-anchor="middle">Cloud Run flags from config.yaml cloud_run block</text>
+
+  <line x1="954" y1="545" x2="978" y2="545" stroke="#0284c7" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <!-- JOB 4: Promote -->
+  <rect x="980" y="512" width="232" height="66" rx="7" fill="#fdf4ff" stroke="#7c3aed" stroke-width="2" filter="url(#sh)"/>
+  <rect x="980" y="512" width="232" height="22" rx="7" fill="#7c3aed"/>
+  <rect x="980" y="524" width="232" height="10" fill="#7c3aed"/>
+  <text x="1096" y="526" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">JOB 4 — Promote to Next Branch</text>
+  <text x="1096" y="548" fill="#3b0764" font-size="10" text-anchor="middle">reads push_to_next_branch from config.yaml</text>
+  <text x="1096" y="562" fill="#4c1d95" font-size="9" text-anchor="middle">dev → merge to qa · qa → merge to prod</text>
+  <text x="1096" y="574" fill="#4c1d95" font-size="9" text-anchor="middle">prod: push_to_next_branch = false → stop</text>
+
+  <!-- Cloud Run service box (end result) -->
+  <rect x="1240" y="512" width="210" height="66" rx="7" fill="#fff" stroke="#ea580c" stroke-width="2.5" filter="url(#sh)"/>
+  <text x="1345" y="534" fill="#9a3412" font-size="12" font-weight="bold" text-anchor="middle">Cloud Run Service</text>
+  <text x="1345" y="550" fill="#c2410c" font-size="10" text-anchor="middle">FastAPI Inference API</text>
+  <text x="1345" y="564" fill="#ea580c" font-size="9" text-anchor="middle">GET /health</text>
+  <text x="1345" y="575" fill="#ea580c" font-size="9" text-anchor="middle">POST /predict  (f1..f5 → prediction)</text>
+
+  <line x1="1212" y1="545" x2="1238" y2="545" stroke="#ea580c" stroke-width="2" marker-end="url(#arr-orange)"/>
+
+  <!-- ML PIPELINE STEPS DETAIL -->
+  <text x="825" y="608" fill="#0c4a6e" font-size="12" font-weight="bold" text-anchor="middle">ML PIPELINE DETAIL — run_pipeline.py (6 sequential steps)</text>
+
+  <!-- Step 1 -->
+  <rect x="44" y="620" width="156" height="62" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="122" y="640" fill="#1e40af" font-size="11" font-weight="bold" text-anchor="middle">1. generate_data</text>
+  <text x="122" y="655" fill="#1e3a8a" font-size="9" text-anchor="middle">100 records · 5 features</text>
+  <text x="122" y="668" fill="#1e3a8a" font-size="9" text-anchor="middle">target column T</text>
+  <line x1="200" y1="651" x2="218" y2="651" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+
+  <!-- Step 2 -->
+  <rect x="220" y="620" width="156" height="62" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="298" y="640" fill="#1e40af" font-size="11" font-weight="bold" text-anchor="middle">2. save_to_bq</text>
+  <text x="298" y="655" fill="#1e3a8a" font-size="9" text-anchor="middle">BigQuery ingest</text>
+  <text x="298" y="668" fill="#1e3a8a" font-size="9" text-anchor="middle">training_dataset_dev</text>
+  <line x1="376" y1="651" x2="394" y2="651" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+
+  <!-- Step 3 -->
+  <rect x="396" y="620" width="156" height="62" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="474" y="640" fill="#14532d" font-size="11" font-weight="bold" text-anchor="middle">3. bq_to_gcs</text>
+  <text x="474" y="655" fill="#166534" font-size="9" text-anchor="middle">BQ → GCS export</text>
+  <text x="474" y="668" fill="#166534" font-size="9" text-anchor="middle">versioned URI saved</text>
+  <line x1="552" y1="651" x2="570" y2="651" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arr-green)"/>
+
+  <!-- Step 4 -->
+  <rect x="572" y="620" width="156" height="62" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="650" y="640" fill="#713f12" font-size="11" font-weight="bold" text-anchor="middle">4. clean</text>
+  <text x="650" y="655" fill="#854d0e" font-size="9" text-anchor="middle">data cleaning</text>
+  <text x="650" y="668" fill="#854d0e" font-size="9" text-anchor="middle">null / outlier handling</text>
+  <line x1="728" y1="651" x2="746" y2="651" stroke="#ca8a04" stroke-width="1.5" marker-end="url(#arr-orange)"/>
+
+  <!-- Step 5 -->
+  <rect x="748" y="620" width="156" height="62" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="826" y="640" fill="#431407" font-size="11" font-weight="bold" text-anchor="middle">5. transform</text>
+  <text x="826" y="655" fill="#7c2d12" font-size="9" text-anchor="middle">feature engineering</text>
+  <text x="826" y="668" fill="#7c2d12" font-size="9" text-anchor="middle">X · y split</text>
+  <line x1="904" y1="651" x2="922" y2="651" stroke="#ea580c" stroke-width="1.5" marker-end="url(#arr-orange)"/>
+
+  <!-- Step 6 -->
+  <rect x="924" y="620" width="196" height="62" rx="6" fill="#fdf4ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="1022" y="640" fill="#3b0764" font-size="11" font-weight="bold" text-anchor="middle">6. train_and_save_to_gcs</text>
+  <text x="1022" y="655" fill="#4c1d95" font-size="9" text-anchor="middle">model.joblib → GCS latest/</text>
+  <text x="1022" y="668" fill="#4c1d95" font-size="9" text-anchor="middle">versioned path + metrics</text>
+
+  <!-- inference.py detail -->
+  <rect x="1140" y="620" width="462" height="62" rx="6" fill="#fff" stroke="#ea580c" stroke-width="2" filter="url(#sh)"/>
+  <text x="1371" y="640" fill="#9a3412" font-size="11" font-weight="bold" text-anchor="middle">inference.py — FastAPI App</text>
+  <text x="1371" y="655" fill="#c2410c" font-size="10" text-anchor="middle">load_model: MODEL_PATH env var or gs://artifacts/models/latest/model.joblib</text>
+  <text x="1371" y="668" fill="#ea580c" font-size="9" text-anchor="middle">Features: f1 f2 f3 f4 f5  |  GET /health  |  POST /predict  |  GET / (frontend)</text>
+
+  <!-- Detail rows: Auth, output.json handling, Cloud Run sizing, Promotion -->
+  <rect x="44" y="702" width="296" height="52" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="192" y="721" fill="#7f1d1d" font-size="11" font-weight="bold" text-anchor="middle">Auth — GCP_SA_KEY</text>
+  <text x="192" y="736" fill="#991b1b" font-size="9" text-anchor="middle">Only GitHub secret needed</text>
+  <text x="192" y="748" fill="#991b1b" font-size="9" text-anchor="middle">All else from terraform-output.json</text>
+
+  <rect x="352" y="702" width="352" height="52" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="528" y="721" fill="#0c4a6e" font-size="11" font-weight="bold" text-anchor="middle">terraform-output.json Loader</text>
+  <text x="528" y="736" fill="#075985" font-size="9" text-anchor="middle">Inline Python · handles UTF-8 / UTF-16 / BOM</text>
+  <text x="528" y="748" fill="#075985" font-size="9" text-anchor="middle">Validates required keys · writes to GITHUB_ENV</text>
+
+  <rect x="716" y="702" width="352" height="52" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="892" y="721" fill="#7c2d12" font-size="11" font-weight="bold" text-anchor="middle">Cloud Run Sizing (per env)</text>
+  <text x="892" y="736" fill="#9a3412" font-size="9" text-anchor="middle">Reads config.yaml cloud_run block at deploy time</text>
+  <text x="892" y="748" fill="#9a3412" font-size="9" text-anchor="middle">min/max instances · cpu · memory · timeout · concurrency</text>
+
+  <rect x="1080" y="702" width="522" height="52" rx="6" fill="#fdf4ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="1341" y="721" fill="#4c1d95" font-size="11" font-weight="bold" text-anchor="middle">Auto Promotion Chain</text>
+  <text x="1341" y="736" fill="#5b21b6" font-size="9" text-anchor="middle">dev: push_to_next=true → qa  |  qa: push_to_next=true → prod</text>
+  <text x="1341" y="748" fill="#6d28d9" font-size="9" text-anchor="middle">prod: push_to_next=false → end of chain  |  git merge + push by CI/CD bot</text>
+
+  <!-- ================================================================ -->
+  <!-- CONNECTING ARROWS BETWEEN SECTIONS -->
+  <!-- ================================================================ -->
+
+  <!-- config.yaml → config.tf (Terraform reads) -->
+  <line x1="580" y1="140" x2="548" y2="145" stroke="#d97706" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-orange)"/>
+  <text x="564" y="134" fill="#b45309" font-size="9" text-anchor="middle">reads</text>
+
+  <!-- config.yaml → config_loader (right side) -->
+  <line x1="1070" y1="140" x2="1108" y2="330" stroke="#d97706" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-orange)"/>
+  <text x="1100" y="235" fill="#b45309" font-size="9" text-anchor="middle">reads</text>
+
+  <!-- config.yaml → CI/CD (Cloud Run sizing + promotion) -->
+  <line x1="825" y1="186" x2="825" y2="505" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr-orange)"/>
+  <text x="845" y="350" fill="#b45309" font-size="9">CR config</text>
+  <text x="845" y="362" fill="#b45309" font-size="9">+ promotion</text>
+
+  <!-- terraform-output.json (left) → CI/CD -->
+  <line x1="288" y1="380" x2="288" y2="505" stroke="#ca8a04" stroke-width="2" marker-end="url(#arr-orange)"/>
+  <text x="310" y="445" fill="#854d0e" font-size="9">consumed</text>
+  <text x="310" y="456" fill="#854d0e" font-size="9">by CI/CD</text>
+
+  <!-- terraform-output.json (right) → CI/CD -->
+  <line x1="1366" y1="448" x2="1366" y2="505" stroke="#ca8a04" stroke-width="2" marker-end="url(#arr-orange)"/>
+
+  <!-- config_loader → ML Pipeline -->
+  <line x1="1200" y1="330" x2="700" y2="565" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-green)"/>
+  <text x="1000" y="440" fill="#047857" font-size="9">config_loader feeds ML</text>
+
+  <!-- ================================================================ -->
+  <!-- LEGEND -->
+  <!-- ================================================================ -->
+  <rect x="44" y="772" width="580" height="88" rx="7" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="334" y="792" fill="#374151" font-size="11" font-weight="bold" text-anchor="middle">LEGEND</text>
+
+  <rect x="58" y="800" width="13" height="13" rx="3" fill="#d97706"/>
+  <text x="78" y="811" fill="#374151" font-size="10">config.yaml — single source of truth</text>
+  <rect x="58" y="820" width="13" height="13" rx="3" fill="#7c3aed"/>
+  <text x="78" y="831" fill="#374151" font-size="10">Terraform — manual infra provisioning</text>
+  <rect x="58" y="840" width="13" height="13" rx="3" fill="#0284c7"/>
+  <text x="78" y="851" fill="#374151" font-size="10">CI/CD — auto on git push</text>
+
+  <rect x="260" y="800" width="13" height="13" rx="3" fill="#16a34a"/>
+  <text x="280" y="811" fill="#374151" font-size="10">GCS / Storage / Compute</text>
+  <rect x="260" y="820" width="13" height="13" rx="3" fill="#ea580c"/>
+  <text x="280" y="831" fill="#374151" font-size="10">Cloud Run / Deploy</text>
+  <rect x="260" y="840" width="13" height="13" rx="3" fill="#a855f7"/>
+  <text x="280" y="851" fill="#374151" font-size="10">Promotion chain</text>
+
+  <line x1="440" y1="808" x2="470" y2="808" stroke="#444" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="480" y="812" fill="#374151" font-size="10">execution flow (solid)</text>
+  <line x1="440" y1="828" x2="470" y2="828" stroke="#444" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arr)"/>
+  <text x="480" y="832" fill="#374151" font-size="10">config input (dashed)</text>
+  <text x="480" y="852" fill="#374151" font-size="9" font-style="italic">No modules in Terraform — all resources flat inline in main.tf</text>
+
+</svg>

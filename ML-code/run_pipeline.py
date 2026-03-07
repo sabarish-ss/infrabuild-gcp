@@ -1,3 +1,4 @@
+# ML-code\run_pipeline.py
 """
 Run full pipeline: generate_data -> bq_ingestion -> gcs_ingestion -> clean -> transform -> train (save to GCS).
 """
