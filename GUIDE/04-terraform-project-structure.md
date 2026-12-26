@@ -1,8 +1,8 @@
-# Terraform Implementation Guide <img src="./logo.png" alt="DataNeurus logo" align="right" width="150" />
+# Terraform Implementation Guide
 
 ## Terraform + CI/CD: Infrastructure as Code for ML/AI/Data Projects
 
-> **Document Type:** Internal Engineering Reference  
+> **Document Type:** ML Platform Blueprint  
 > **Audience:** Engineers new to Infrastructure as Code (beginner → intermediate)  
 > **Status:** 🟡 Active Template — Under Review  
 > **Last Updated:** 26-02-2026
@@ -182,7 +182,7 @@ locals {
 
 #### Benefits of This Approach
 
-| Concern | Standard Approach | DataNeurus Approach |
+| Concern | Standard Approach | Blueprint Approach |
 |---|---|---|
 | Number of config files | 3+ (one per env) | 1 (`config.yaml`) |
 | Seeing dev vs prod differences | Open two files, compare | Visible side-by-side in one file |

@@ -1,8 +1,8 @@
-# Terraform Implementation Guide <img src="./logo.png" alt="DataNeurus logo" align="right" width="150" />
+# Terraform Implementation Guide
 
 ## Terraform + CI/CD: Infrastructure as Code for ML/AI/Data Projects
 
-> **Document Type:** Internal Engineering Reference  
+> **Document Type:** ML Platform Blueprint  
 > **Audience:** Engineers new to Infrastructure as Code (beginner → intermediate)  
 > **Status:** 🟡 Active Template — Under Review  
 > **Last Updated:** 26-02-2026
@@ -33,14 +33,14 @@
 
 ### 8.1 Onboarding a New Project
 
-Starting a new DataNeurus ML project with this template:
+Starting a new GCP ML project with this template:
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │              ONBOARDING A NEW PROJECT                           │
 │                                                                 │
 │  Step 1: Clone the template repo                                │
-│    git clone https://github.com/dataneurus/ml-template          │
+│    git clone https://github.com/sabarish-ss/InfraBuild-GCP          │
 │                                                                 │
 │  Step 2: Edit config.yaml only                                  │
 │    - Set project_id for dev/qa/prod                             │

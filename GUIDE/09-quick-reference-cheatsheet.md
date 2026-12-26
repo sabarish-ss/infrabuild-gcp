@@ -1,8 +1,8 @@
-# Terraform Implementation Guide <img src="./logo.png" alt="DataNeurus logo" align="right" width="150" />
+# Terraform Implementation Guide
 
 ## Terraform + CI/CD: Infrastructure as Code for ML/AI/Data Projects
 
-> **Document Type:** Internal Engineering Reference  
+> **Document Type:** ML Platform Blueprint  
 > **Audience:** Engineers new to Infrastructure as Code (beginner → intermediate)  
 > **Status:** 🟡 Active Template — Under Review  
 > **Last Updated:** 26-02-2026
@@ -71,7 +71,7 @@ terraform destroy -var="active_env=dev"
 
 # ── GOLDEN PATH — FULL EXECUTION (PowerShell, Windows) ────────────────
 # Run from repo root. Set $PROJECT_ID to match config.yaml (e.g. environments.dev.project_id).
-# See also: [6. Terraform Workflow](6-terraform-workflow.md#67-golden-path--full-execution-script-powershell)
+# See also: [6. Terraform Workflow](06-terraform-workflow.md#67-golden-path--full-execution-script-powershell)
 
 $PROJECT_ID = "YOUR_PROJECT_ID_DEV"
 $env:GOOGLE_APPLICATION_CREDENTIALS = ""
@@ -130,9 +130,9 @@ Is this a persistent GCP resource (bucket, dataset, IAM)?
 
 ---
 
-### Architecture Principles (DataNeurus Standards)
+### Architecture Principles
 
-> 📌 **These are non-negotiable for all DataNeurus projects using this template:**
+> 📌 **These are non-negotiable for all projects using this template:**
 
 1. **One `config.yaml`** to rule them all — no separate configs per environment
 2. **Terraform manages infrastructure** — Cloud Run is NOT Terraform's concern
@@ -145,8 +145,8 @@ Is this a persistent GCP resource (bucket, dataset, IAM)?
 
 ---
 
-**DataNeurus Engineering**  
-For questions about this template, open an issue in the `dataneurus/ml-template` repo or reach out in the `#infrastructure` Slack channel.
+**ML Platform Blueprint**  
+For questions about this template, open an issue in this repository.
 
 ---
 

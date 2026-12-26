@@ -1,8 +1,8 @@
-# Terraform Implementation Guide <img src="./logo.png" alt="DataNeurus logo" align="right" width="150" />
+# Terraform Implementation Guide
 
 ## Terraform + CI/CD for Complete ML Automation Across Environments
 
-> **Document Type:** Internal Engineering Reference  
+> **Document Type:** ML Platform Blueprint  
 > **Audience:** Engineers new to Infrastructure as Code (beginner → intermediate)  
 > **Status:** 🟡 Active Template — Under Review  
 > **Last Updated:** 26-02-2026

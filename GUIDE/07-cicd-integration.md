@@ -1,8 +1,8 @@
-# Terraform Implementation Guide <img src="./logo.png" alt="DataNeurus logo" align="right" width="150" />
+# Terraform Implementation Guide
 
 ## Terraform + CI/CD: Infrastructure as Code for ML/AI/Data Projects
 
-> **Document Type:** Internal Engineering Reference  
+> **Document Type:** ML Platform Blueprint  
 > **Audience:** Engineers new to Infrastructure as Code (beginner → intermediate)  
 > **Status:** 🟡 Active Template — Under Review  
 > **Last Updated:** 26-02-2026
@@ -32,7 +32,7 @@
 
 ### 7.1 How GitHub Actions Integrates with Terraform
 
-The DataNeurus CI/CD pipeline is designed around a critical principle:
+The CI/CD pipeline is designed around a critical principle:
 
 > **Terraform changes are reviewed before they are applied, just like application code.**
 

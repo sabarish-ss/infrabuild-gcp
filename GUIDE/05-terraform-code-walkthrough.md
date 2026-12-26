@@ -1,8 +1,8 @@
-# Terraform Implementation Guide <img src="./logo.png" alt="DataNeurus logo" align="right" width="150" />
+# Terraform Implementation Guide
 
 ## Terraform + CI/CD: Infrastructure as Code for ML/AI/Data Projects
 
-> **Document Type:** Internal Engineering Reference  
+> **Document Type:** ML Platform Blueprint  
 > **Audience:** Engineers new to Infrastructure as Code (beginner → intermediate)  
 > **Status:** 🟡 Active Template — Under Review  
 > **Last Updated:** 26-02-2026
@@ -30,7 +30,7 @@
 
 ## 5. Terraform Code Walkthrough
 
-Let's walk through a realistic, minimal example of the Terraform code used in a DataNeurus ML project. Every block is explained in plain English.
+Let's walk through a realistic, minimal example of the Terraform code used in a GCP ML project. Every block is explained in plain English.
 
 ### 5.1 Provider Configuration
 
