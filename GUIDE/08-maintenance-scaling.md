@@ -40,7 +40,7 @@ Starting a new GCP ML project with this template:
 │              ONBOARDING A NEW PROJECT                           │
 │                                                                 │
 │  Step 1: Clone the template repo                                │
-│    git clone https://github.com/sabarish-ss/InfraBuild-GCP          │
+│    git clone https://github.com/sabarish-ss/infrabuild-gcp          │
 │                                                                 │
 │  Step 2: Edit config.yaml only                                  │
 │    - Set project_id for dev/qa/prod                             │

@@ -1,11 +1,11 @@
-# InfraBuild-GCP
+# infrabuild-gcp
 
 **Single-config MLOps reference blueprint on Google Cloud Platform** — Terraform (`dev` / `qa` / `prod`), a 6-step Python training pipeline (BigQuery → GCS → `LinearRegression`), FastAPI inference on Cloud Run, and GitHub Actions branch-promotion CI/CD.
 
 > **Status:** Reference blueprint only — **no live deployed endpoint**.  
 > **Default branch:** `main` (consolidated blueprint; `dev` is preserved separately as the starting environment branch for `.github/workflows/cicd.yml`).
 
-![InfraBuild-GCP Architecture](ml-repo-architecture-v2.svg)
+![infrabuild-gcp Architecture](ml-repo-architecture-v2.svg)
 
 ---
 
