@@ -1,4 +1,4 @@
-"config.yaml"
+# config.yaml
 
 # =============================================================================
 # MASTER CONFIG — single source of truth for Terraform, ML, and CI/CD.
